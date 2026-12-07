@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0D12">
+  <meta name="background-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OAT">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="./icons/icon-512.png">
+  <title>OAT — Dos Santos' Project</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & DISTINCT TIER UI/UX SYSTEMS (Normal / VIP / VVIP)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    :root {
+      --bg-studio: #050609;
+      --bg-phone: #0B0D12;
+      --bg-surface: #141720;
+      --bg-glass: rgba(16, 19, 28, 0.86);
+      --purple: #7C3AED;
+      --purple-dark: #5B21B6;
+      --purple-light: #A78BFA;
+      --purple-glow: rgba(124, 58, 237, 0.6);
+      --tier-orb-grad: radial-gradient(circle at 30% 26%, #B794F4 0%, #7C3AED 54%, #4C1D95 100%);
+      --tier-sheen: rgba(124, 58, 237, 0.16);
+      --card-radius: 20px;
+      --card-border: 1px solid rgba(255, 255, 255, 0.14);
+      --card-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+      --text-main: #FFFFFF;
+      --text-muted: #A1A1AA;
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --sheet-bg: rgba(19, 22, 31, 0.96);
+      --tile-bg: rgba(255, 255, 255, 0.055);
+      --tile-border: rgba(255, 255, 255, 0.09);
+      --pill-bg: rgba(18, 21, 31, 0.88);
+    }
+
+    /* TIER 1: NORMAL ($10) — Street-Pitch Kinetic Violet (Crisp 14px Tactical Geometry) */
+    .phone-frame.tier-normal {
+      --purple: #8B5CF6;
+      --purple-dark: #6D28D9;
+      --purple-light: #C4B5FD;
+      --purple-glow: rgba(139, 92, 246, 0.78);
+      --tier-orb-grad: radial-gradient(circle at 28% 24%, #DDD6FE 0%, #8B5CF6 52%, #4C1D95 100%);
+      --tier-sheen: rgba(139, 92, 246, 0.25);
+      --card-radius: 14px;
+      --card-border: 1.5px solid rgba(139, 92, 246, 0.52);
+      --card-shadow: 0 10px 24px rgba(139, 92, 246, 0.22);
+      box-shadow: 0 30px 80px rgba(139, 92, 246, 0.36), 0 0 0 1.5px rgba(167, 139, 250, 0.48);
+    }
+
+    /* TIER 2: VIP ($40) — Royal Orchid Broadcast Studio (Silky 22px Glass + Dual Orchid Rim) */
+    .phone-frame.tier-vip {
+      --purple: #A855F7;
+      --purple-dark: #7E22CE;
+      --purple-light: #E9D5FF;
+      --purple-glow: rgba(168, 85, 247, 0.88);
+      --tier-orb-grad: radial-gradient(circle at 28% 24%, #F5D0FE 0%, #A855F7 50%, #581C87 100%);
+      --tier-sheen: rgba(168, 85, 247, 0.34);
+      --card-radius: 22px;
+      --card-border: 1.5px solid rgba(216, 180, 254, 0.56);
+      --card-shadow: 0 16px 38px rgba(168, 85, 247, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      box-shadow: 0 30px 90px rgba(168, 85, 247, 0.52), 0 0 0 2px rgba(216, 180, 254, 0.68);
+    }
+
+    /* TIER 3: VVIP ($100) — Imperial Crown Executive Suite (Sculpted 26px Bevels + Platinum-Lavender Aura) */
+    .phone-frame.tier-vvip {
+      --purple: #C084FC;
+      --purple-dark: #9333EA;
+      --purple-light: #F3E8FF;
+      --purple-glow: rgba(192, 132, 252, 0.96);
+      --tier-orb-grad: radial-gradient(circle at 26% 22%, #FFFFFF 0%, #E9D5FF 28%, #9333EA 68%, #3B0764 100%);
+      --tier-sheen: rgba(192, 132, 252, 0.42);
+      --card-radius: 26px;
+      --card-border: 2px solid rgba(243, 232, 255, 0.72);
+      --card-shadow: 0 20px 46px rgba(192, 132, 252, 0.44), inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+      box-shadow: 0 32px 100px rgba(192, 132, 252, 0.68), 0 0 0 2.5px #F3E8FF;
+    }
+
+    .phone-frame.light-theme {
+      --bg-phone: #F4F5F9;
+      --bg-surface: #FFFFFF;
+      --bg-glass: rgba(255, 255, 255, 0.92);
+      --text-main: #11131A;
+      --text-muted: #52525B;
+      --border-subtle: rgba(17, 19, 26, 0.14);
+      --sheet-bg: rgba(255, 255, 255, 0.97);
+      --tile-bg: rgba(17, 19, 26, 0.045);
+      --tile-border: rgba(17, 19, 26, 0.1);
+      --pill-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 15%, #161926 0%, var(--bg-studio) 78%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    input, textarea {
+      font-family: inherit;
+      user-select: text;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       2. MOBILE PHONE FRAME & TIER SHINE OVERLAY
+       ========================================================================== */
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 412px;
+      height: 100%;
+      max-height: 856px;
+      background-color: var(--bg-phone);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      transition: background-color 0.35s ease, color 0.3s ease, box-shadow 0.45s ease;
+    }
+
+    @media (min-width: 460px) {
+      .phone-frame {
+        height: 94vh;
+        border-radius: 42px;
+        border: 5px solid #1e212e;
+      }
+    }
+
+    .tier-ambient-sheen {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 16%, var(--tier-sheen) 0%, transparent 68%);
+      transition: background 0.45s ease, opacity 0.45s ease;
+    }
+
+    .phone-frame.tier-vip .tier-ambient-sheen,
+    .phone-frame.tier-vvip .tier-ambient-sheen {
+      animation: tierAmbientPulse 3.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes tierAmbientPulse {
+      0% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    /* Official OAT Logo Obsidian Shield (Keeps pure black & white logo untouched) */
+    .official-logo-shield {
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       3. OPENING SPLASH SCREEN (Ball Bounce -> Net Kick -> Official OAT Logo)
+       ========================================================================== */
+    .oat-splash-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 90;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .oat-splash-screen.fade-out {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .splash-stage {
+      position: relative;
+      width: 320px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .splash-net {
+      position: absolute;
+      right: 16px;
+      top: 44px;
+      width: 82px;
+      height: 112px;
+      border-radius: 14px;
+      border: 2.5px solid rgba(167, 139, 250, 0.8);
+      background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 9px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 9px),
+        rgba(124, 58, 237, 0.14);
+      box-shadow: 0 0 28px rgba(124, 58, 237, 0.45);
+      transform-origin: right center;
+      animation: splashNetRipple 2.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes splashNetRipple {
+      0%, 54% { transform: scale(1); opacity: 0.92; }
+      62% { transform: scaleX(1.18) scaleY(0.94); box-shadow: 0 0 46px rgba(167, 139, 250, 0.95); }
+      74%, 84% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0.88); opacity: 0; }
+    }
+
+    .splash-pitch-line {
+      position: absolute;
+      bottom: 48px;
+      left: 24px;
+      right: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.55), transparent);
+      animation: splashLineFade 2.9s ease forwards;
+    }
+
+    @keyframes splashLineFade {
+      0%, 78% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .splash-ball {
+      position: absolute;
+      left: 48px;
+      bottom: 52px;
+      width: 34px;
+      height: 34px;
+      animation: splashBallSequence 2.9s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    }
+
+    @keyframes splashBallSequence {
+      0%   { transform: translate(0px, -95px) rotate(0deg); opacity: 0; }
+      12%  { transform: translate(0px, 0px) rotate(40deg); opacity: 1; }
+      24%  { transform: translate(0px, -60px) rotate(110deg); }
+      36%  { transform: translate(0px, 0px) rotate(180deg); }
+      48%  { transform: translate(-8px, -6px) rotate(200deg); }
+      60%  { transform: translate(192px, -54px) rotate(560deg); opacity: 1; }
+      68%  { transform: translate(182px, -46px) rotate(610deg); opacity: 1; }
+      82%  { transform: translate(112px, -48px) rotate(720deg) scale(0.35); opacity: 0; }
+      100% { transform: translate(112px, -48px) rotate(720deg) scale(0); opacity: 0; }
+    }
+
+    .splash-oat-reveal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0;
+      transform: scale(0.84);
+      animation: splashLogoMorph 2.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes splashLogoMorph {
+      0%, 64% { opacity: 0; transform: scale(0.84); filter: blur(6px); }
+      82%, 100% { opacity: 1; transform: scale(1); filter: blur(0px); }
+    }
+
+    .splash-oat-title {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      color: #FFFFFF;
+    }
+
+    .splash-oat-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #A78BFA;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       4. STADIUM BACKGROUND & LOSSLESS HQ MEDIA LAYER
+       ========================================================================== */
+    .stadium-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: linear-gradient(180deg, #07090e 0%, #111524 46%, #0c1a14 78%, #080a0e 100%);
+      transition: background 0.3s ease;
+    }
+
+    .phone-frame.light-theme .stadium-bg {
+      background: linear-gradient(180deg, #E8EAF3 0%, #DCE2F2 44%, #DDF0E4 76%, #F4F5F9 100%);
+    }
+
+    .hq-media-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .stadium-spotlight {
+      position: absolute;
+      top: -16%;
+      left: 50%;
+      width: 155%;
+      height: 64%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, var(--purple-glow) 0%, rgba(255, 255, 255, 0.04) 36%, transparent 72%);
+      animation: beamSway 6.5s ease-in-out infinite alternate;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+
+    .pitch-turf {
+      position: absolute;
+      bottom: 13%;
+      left: -20%;
+      width: 140%;
+      height: 36%;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 38px 26px;
+      transform: perspective(260px) rotateX(58deg);
+      transform-origin: bottom center;
+      animation: pitchMove 3.6s linear infinite;
+      opacity: 0.55;
+    }
+
+    .stadium-bg.paused .stadium-spotlight,
+    .stadium-bg.paused .pitch-turf,
+    .stadium-bg.paused .player-silhouette,
+    .stadium-bg.paused .ball-flight {
+      animation-play-state: paused;
+    }
+
+    @keyframes beamSway {
+      0% { transform: translateX(-54%) scale(1); }
+      100% { transform: translateX(-46%) scale(1.06); }
+    }
+
+    @keyframes pitchMove {
+      0% { background-position: 0 0; }
+      100% { background-position: -38px 26px; }
+    }
+
+    .player-silhouette { animation: athleteFloat 3.4s ease-in-out infinite alternate; }
+    @keyframes athleteFloat {
+      0% { transform: translateY(0px) rotate(-1deg); }
+      100% { transform: translateY(-8px) rotate(1.4deg); }
+    }
+
+    .ball-flight { animation: ballArc 2.8s ease-in-out infinite alternate; }
+    @keyframes ballArc {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(-11px, -11px) rotate(150deg); }
+    }
+
+    .stadium-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 13, 18, 0.85) 0%,
+        rgba(11, 13, 18, 0.30) 34%,
+        rgba(11, 13, 18, 0.36) 66%,
+        rgba(11, 13, 18, 0.96) 100%
+      );
+      pointer-events: none;
+    }
+
+    .phone-frame.light-theme .stadium-vignette {
+      background: linear-gradient(
+        180deg,
+        rgba(244, 245, 249, 0.92) 0%,
+        rgba(244, 245, 249, 0.32) 32%,
+        rgba(244, 245, 249, 0.36) 68%,
+        rgba(244, 245, 249, 0.96) 100%
+      );
+    }
+
+    /* ==========================================================================
+       5. TOP HEADER & INSTALL APP BUTTON
+       ========================================================================== */
+    .top-header {
+      position: relative;
+      z-index: 35;
+      padding: 12px 11px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .header-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .oat-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px 3px 4px;
+      border-radius: 999px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+    }
+
+    .oat-brand-lockup:active { transform: scale(0.96); }
+
+    .oat-wordmark {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+    }
+
+    .header-pills-group { display: flex; align-items: center; gap: 4px; }
+
+    .ctrl-pill {
+      height: 28px;
+      padding: 0 7.5px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9.8px;
+      font-weight: 800;
+      color: var(--text-main);
+      white-space: nowrap;
+      transition: transform 0.14s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ctrl-pill:active { transform: scale(0.94); }
+
+    .ctrl-pill.active-purple {
+      background: var(--purple);
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px var(--purple-glow);
+    }
+
+    .live-pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--purple);
+      box-shadow: 0 0 8px var(--purple);
+      animation: pulseRing 1.8s infinite;
+      flex-shrink: 0;
+    }
+
+    .ctrl-pill.active-purple .live-pulse-dot { background-color: #FFFFFF; }
+
+    @keyframes pulseRing {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    .ball-control-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 10px;
+      max-height: 44px;
+      opacity: 1;
+      transition: opacity 0.28s ease, transform 0.28s ease, max-height 0.28s ease, padding 0.28s ease;
+    }
+
+    .ball-control-bar.bar-collapsed {
+      opacity: 0;
+      max-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      margin-top: -6px;
+      border-color: transparent;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bar-cluster { display: flex; align-items: center; gap: 4px; }
+
+    .tiny-pill {
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--tile-bg);
+      transition: all 0.16s ease;
+    }
+
+    .tiny-pill.selected {
+      background: rgba(124, 58, 237, 0.28);
+      color: var(--purple-light);
+      border: 1px solid var(--purple);
+    }
+
+    .phone-frame.light-theme .tiny-pill.selected {
+      background: rgba(124, 58, 237, 0.16);
+      color: var(--purple-dark);
+    }
+
+    /* ==========================================================================
+       6. 4-EDGE MAGNETIC GOAL-NET TARGETS & ADAPTIVE NAVIGATION
+       ========================================================================== */
+    .goal-zone {
+      position: absolute;
+      z-index: 28;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .goal-zone.visible { opacity: 0.6; }
+    .goal-zone.armed { opacity: 1; transform: scale(1.04); }
+    .goal-zone.scored { opacity: 1; animation: goalNetRipple 0.52s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes goalNetRipple {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.13); filter: brightness(1.5); }
+      100% { transform: scale(1); }
+    }
+
+    .goal-net-box {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      border: 2px solid var(--purple);
+      background-color: rgba(124, 58, 237, 0.18);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 8px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 8px);
+      box-shadow: 0 0 26px var(--purple-glow), inset 0 0 16px var(--purple-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .goal-label {
+      background: rgba(11, 13, 18, 0.88);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--purple-light);
+    }
+
+    .goal-left { left: 6px; top: 23%; width: 44px; height: 46%; }
+    .goal-right { right: 6px; top: 23%; width: 44px; height: 46%; }
+    .goal-top { top: 86px; left: 16%; width: 68%; height: 42px; }
+    .goal-bottom { bottom: 132px; left: 16%; width: 68%; height: 42px; }
+
+    .nav-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 26;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .nav-overlay.auto-hidden { opacity: 0 !important; pointer-events: none !important; }
+
+    .diag-line-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-pill {
+      position: absolute;
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--pill-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44);
+      transition:
+        top 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .nav-pill:active { transform: scale(0.93) !important; }
+    .nav-pill.active {
+      background: var(--purple);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 24px var(--purple-glow);
+    }
+
+    .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
+    .nav-pill.active .nav-dot { background: #FFFFFF; width: 7px; height: 7px; }
+
+    /* ==========================================================================
+       7. DRAGGABLE & BOUNCING OAT ORB
+       ========================================================================== */
+    .oat-ball {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 32;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--tier-orb-grad);
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 12px 28px var(--purple-glow), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      touch-action: none;
+      cursor: grab;
+      will-change: transform, opacity;
+      transition: opacity 0.32s ease, box-shadow 0.3s ease, background 0.4s ease;
+    }
+
+    .oat-ball:active { cursor: grabbing; }
+    .oat-ball.hidden-state { opacity: 0 !important; pointer-events: none !important; }
+    .oat-ball.goal-shoot { transition: transform 0.34s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.32s ease; }
+
+    .oat-ball-logo-badge {
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 2px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .oat-ball-label {
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      margin-top: 2px;
+      line-height: 1;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+
+    .restore-orb-tab {
+      position: absolute;
+      right: 0;
+      top: 48%;
+      transform: translateY(-50%);
+      z-index: 36;
+      background: #000000;
+      color: #FFFFFF;
+      border: 1.5px solid var(--purple);
+      border-right: none;
+      border-radius: 14px 0 0 14px;
+      padding: 10px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      box-shadow: -4px 6px 20px var(--purple-glow);
+      animation: gentleNudge 2.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleNudge {
+      0%, 100% { transform: translateY(-50%) translateX(0); }
+      50% { transform: translateY(-50%) translateX(-3px); }
+    }
+
+    /* ==========================================================================
+       8. MAIN STAGE & CLEAN DEDICATED HOME SCREEN
+       ========================================================================== */
+    .main-stage {
+      position: relative;
+      z-index: 15;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4px 13px;
+      overflow: hidden;
+    }
+
+    .view-panel { width: 100%; height: 100%; display: flex; flex-direction: column; }
+
+    .home-view {
+      justify-content: space-between;
+      gap: 9px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 2px 0 4px;
+    }
+
+    .home-view::-webkit-scrollbar { display: none; }
+
+    .oat-glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: var(--card-border);
+      border-radius: var(--card-radius);
+      padding: 12px 14px;
+      box-shadow: var(--card-shadow);
+      transition: border-radius 0.35s ease, border 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .home-oat-manifesto { position: relative; overflow: hidden; z-index: 18; }
+    .home-oat-manifesto::after {
+      content: "";
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, var(--purple-glow) 0%, transparent 72%);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .home-player-card { position: relative; z-index: 18; display: flex; align-items: center; gap: 11px; padding: 11px 13px; }
+
+    .home-player-portrait {
+      position: relative;
+      width: 66px;
+      height: 76px;
+      border-radius: calc(var(--card-radius) - 4px);
+      background: linear-gradient(155deg, rgba(124, 58, 237, 0.35) 0%, #11131d 80%);
+      border: 1.5px solid var(--purple);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px var(--purple-glow);
+    }
+
+    .home-player-portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+    .home-quote-card { position: relative; z-index: 18; display: flex; flex-direction: column; gap: 6px; padding: 11px 14px; }
+
+    .center-play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--purple);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px var(--purple-glow);
+      transition: transform 0.15s ease, background-color 0.25s ease;
+    }
+
+    .center-play-btn:active { transform: scale(0.93); }
+
+    /* ==========================================================================
+       9. GOAL MARKET SECTION (Most Sold, Most Loved, Best Video Prices)
+       ========================================================================== */
+    .market-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--tile-bg);
+      border: var(--card-border);
+      border-radius: var(--card-radius);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .market-card.featured-best {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.24) 0%, rgba(15, 18, 28, 0.94) 72%);
+      border: 1.5px solid var(--purple);
+    }
+
+    .market-price-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 4px 14px var(--purple-glow);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       10. DEDICATED GOALS BOUGHT VAULT ROOM (Private Customer Experience)
+       ========================================================================== */
+    .vault-room-view {
+      position: relative;
+      z-index: 24;
+      background: linear-gradient(175deg, #0D091A 0%, #07080D 52%, #130B24 100%);
+      border: var(--card-border);
+      border-radius: calc(var(--card-radius) + 4px);
+      padding: 13px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      animation: vaultRoomEnter 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .phone-frame.light-theme .vault-room-view {
+      background: linear-gradient(175deg, #F5F0FF 0%, #FFFFFF 55%, #EDE4FF 100%);
+    }
+
+    @keyframes vaultRoomEnter {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .vault-screening-stage {
+      position: relative;
+      border-radius: calc(var(--card-radius) - 2px);
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 28%, var(--purple-glow) 0%, #090A10 74%);
+      border: 1.5px solid var(--purple);
+      padding: 12px;
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      box-shadow: 0 14px 32px var(--purple-glow);
+    }
+
+    .vault-angle-row { display: flex; align-items: center; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+    .vault-angle-row::-webkit-scrollbar { display: none; }
+
+    .vault-angle-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .vault-angle-chip.active { background: var(--purple); border-color: #FFFFFF; box-shadow: 0 4px 12px var(--purple-glow); }
+
+    .vault-goal-tile {
+      background: var(--tile-bg);
+      border: var(--card-border);
+      border-radius: calc(var(--card-radius) - 4px);
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      text-align: left;
+    }
+
+    .vault-goal-tile.now-screening { border-color: var(--purple); background: rgba(124, 58, 237, 0.18); }
+
+    /* ==========================================================================
+       11. 4-STACK ROLLING VIDEOS & DIAGONAL CHOOSER
+       ========================================================================== */
+    .videos-view, .chooser-view { position: relative; z-index: 22; justify-content: flex-start; overflow: hidden; }
+
+    .videos-separate-menu, .chooser-header-bar {
+      background: var(--sheet-bg);
+      backdrop-filter: blur(14px);
+      border: var(--card-border);
+      border-radius: var(--card-radius);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      z-index: 20;
+    }
+
+    .chooser-header-bar { flex-direction: row; align-items: center; justify-content: space-between; }
+    .vmenu-top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .vmenu-filter-row { display: flex; align-items: center; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+    .vmenu-filter-row::-webkit-scrollbar { display: none; }
+
+    .vfilter-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--tile-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--tile-border);
+    }
+
+    .vfilter-chip.active { background: var(--purple); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.25); }
+
+    .roll-viewport, .chooser-track-stage { position: relative; flex: 1; width: 100%; margin-top: 6px; overflow: hidden; }
+    .chooser-track-stage { touch-action: none; cursor: grab; border-radius: var(--card-radius); }
+    .stacks-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .stack-cluster { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; will-change: transform, opacity; }
+
+    .stack-video-card {
+      position: absolute;
+      pointer-events: auto;
+      width: 242px;
+      text-align: left;
+      background: var(--sheet-bg);
+      border: var(--card-border);
+      border-radius: calc(var(--card-radius) - 4px);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .stack-thumb-box {
+      position: relative;
+      overflow: hidden;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.45) 0%, #11131a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #FFFFFF;
+    }
+
+    .bottom-disappear-mask {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 78px;
+      background: linear-gradient(to top, var(--bg-phone) 15%, transparent 100%);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .chooser-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 268px;
+      background: var(--sheet-bg);
+      border: var(--card-border);
+      border-radius: var(--card-radius);
+      padding: 10px 11px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      will-change: transform, opacity;
+    }
+
+    .chooser-card-top { display: flex; align-items: center; gap: 9px; text-align: left; }
+
+    /* ==========================================================================
+       12. OVERLAY SHEETS, MATCHES, STATS, PROFILE & TIERS
+       ========================================================================== */
+    .overlay-sheet {
+      position: relative;
+      z-index: 22;
+      background: var(--sheet-bg);
+      backdrop-filter: blur(16px);
+      border: var(--card-border);
+      border-radius: calc(var(--card-radius) + 4px);
+      padding: 15px;
+      max-height: 96%;
+      overflow-y: auto;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sheet-title { font-size: 15px; font-weight: 800; color: var(--text-main); }
+    .sheet-subtitle { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .list-tile {
+      background: var(--tile-bg);
+      border: 1px solid var(--tile-border);
+      border-radius: calc(var(--card-radius) - 4px);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .metrics-grid-two { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    .metric-box {
+      background: var(--tile-bg);
+      border: 1px solid var(--tile-border);
+      border-radius: calc(var(--card-radius) - 4px);
+      padding: 10px 8px;
+      text-align: center;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .metric-box.clickable-goals-box {
+      cursor: pointer;
+      border-color: rgba(167, 139, 250, 0.45);
+      background: linear-gradient(145deg, rgba(124, 58, 237, 0.18) 0%, var(--tile-bg) 100%);
+    }
+
+    .metric-box.clickable-goals-box:active { transform: scale(0.95); }
+
+    .metric-num { font-size: 17px; font-weight: 900; color: var(--text-main); }
+    .metric-lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+    .profile-hero { display: flex; align-items: center; gap: 12px; }
+
+    .profile-avatar {
+      position: relative;
+      overflow: hidden;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple) 0%, #2E1065 100%);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px var(--purple-glow);
+    }
+
+    .profile-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+
+    .tag-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--tile-bg);
+      color: var(--text-main);
+      border: 1px solid var(--tile-border);
+    }
+
+    .tag-badge.purple { background: rgba(124, 58, 237, 0.24); color: var(--purple-light); border-color: var(--purple); }
+    .phone-frame.light-theme .tag-badge.purple { color: var(--purple-dark); }
+
+    .profile-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+    .profile-btn {
+      padding: 9px 8px;
+      border-radius: calc(var(--card-radius) - 6px);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      background: var(--tile-bg);
+      color: var(--text-main);
+      border: 1px solid var(--tile-border);
+    }
+
+    .profile-btn.primary { background: var(--purple); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.25); box-shadow: 0 6px 16px var(--purple-glow); }
+
+    .sub-tiers-stack { display: flex; flex-direction: column; gap: 10px; }
+    .tier-card-normal { border-radius: 14px; padding: 12px 13px; background: var(--tile-bg); border: 1.5px solid rgba(139, 92, 246, 0.55); display: flex; flex-direction: column; gap: 7px; }
+    .tier-price-badge-normal { padding: 4px 10px; border-radius: 10px; background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(139, 92, 246, 0.6); color: #C4B5FD; font-size: 13px; font-weight: 900; }
+    .tier-card-vip { position: relative; overflow: hidden; border-radius: 22px; padding: 13px 14px; background: linear-gradient(135deg, rgba(168, 85, 247, 0.26) 0%, rgba(24, 27, 40, 0.94) 68%); border: 2px solid #A855F7; display: flex; flex-direction: column; gap: 8px; }
+    .tier-vip-ribbon { position: absolute; top: 10px; right: -28px; transform: rotate(32deg); background: #A855F7; color: #FFFFFF; font-size: 8px; font-weight: 900; padding: 2px 30px; }
+    .tier-price-pill-vip { padding: 5px 12px; border-radius: 999px; background: #A855F7; color: #FFFFFF; font-size: 15px; font-weight: 900; }
+    .tier-card-vvip { position: relative; overflow: hidden; border-radius: 26px; padding: 14px 15px; background: linear-gradient(145deg, #241042 0%, #0B0D14 52%, #3B0764 100%); border: 2px solid #F3E8FF; color: #FFFFFF; display: flex; flex-direction: column; gap: 8px; }
+    .tier-price-plaque-vvip { padding: 6px 13px; border-radius: 14px; background: linear-gradient(135deg, #FFFFFF 0%, #F3E8FF 100%); color: #3B0764; font-size: 16px; font-weight: 900; }
+    .tier-feat-list { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 10.5px; }
+
+    .setting-row { background: var(--tile-bg); border: 1px solid var(--tile-border); border-radius: calc(var(--card-radius) - 4px); padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .seg-switch { display: inline-flex; background: rgba(124, 58, 237, 0.12); border: 1px solid rgba(124, 58, 237, 0.35); border-radius: 999px; padding: 3px; gap: 3px; }
+    .seg-btn { padding: 5px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; color: var(--text-muted); }
+    .seg-btn.active { background: var(--purple); color: #FFFFFF; }
+
+    .bottom-dock { position: relative; z-index: 34; padding: 5px 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .scrubber-section { padding: 0 4px; display: flex; flex-direction: column; gap: 5px; }
+    .scrubber-header { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--text-main); gap: 6px; }
+    .scrubber-status { display: inline-flex; align-items: center; gap: 6px; max-width: 68%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .timeline-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 999px; background: rgba(124, 58, 237, 0.25); outline: none; }
+    .timeline-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--purple); border: 2px solid #FFFFFF; }
+
+    .five-action-bar { background: var(--tile-bg); backdrop-filter: blur(16px); border: var(--card-border); border-radius: var(--card-radius); padding: 6px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .act-btn { background: #FFFFFF; color: #111827; border-radius: calc(var(--card-radius) - 6px); padding: 8px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+    .act-btn.buy-primary { background: var(--purple); color: #FFFFFF; }
+    .act-btn.liked .act-lbl { color: var(--purple); }
+    .act-lbl { font-size: 10px; font-weight: 800; }
+
+    .modal-backdrop { position: absolute; inset: 0; z-index: 45; background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(4px); display: flex; flex-direction: column; justify-content: flex-end; }
+    .modal-sheet { background: var(--sheet-bg); color: var(--text-main); border-top: var(--card-border); border-radius: 26px 26px 0 0; padding: 16px; display: flex; flex-direction: column; gap: 11px; max-height: 85%; overflow-y: auto; }
+
+    .toast-pill {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 50;
+      background: #0B0D14;
+      color: #FFFFFF;
+      border: 1px solid var(--purple);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-pill.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .form-input { width: 100%; background: var(--tile-bg); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 9px 11px; font-size: 12px; color: var(--text-main); outline: none; }
+  </style>
+</head>
+<body>
+
+  <!-- OFFICIAL OAT LOGO DEFINITION (Pure Black & White Infinity-Soccer Mark) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <symbol id="official-oat-logo" viewBox="0 0 220 90">
+        <rect width="220" height="90" rx="18" fill="#000000"/>
+        <path d="M 108 45 C 86 24, 58 14, 38 22 C 18 30, 18 60, 38 68 C 58 76, 86 64, 110 43 C 134 22, 164 14, 184 24 C 202 33, 200 56, 183 65 C 193 56, 193 36, 178 29 C 160 20, 134 28, 112 47 C 88 68, 58 80, 35 72 C 12 63, 12 27, 35 18 C 58 9, 88 22, 112 43 C 126 55, 141 63, 154 65 C 139 66, 123 58, 108 45 Z" fill="#FFFFFF"/>
+        <g transform="translate(164, 48)">
+          <circle cx="0" cy="0" r="14.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+          <polygon points="0,-5.8 5.5,-1.8 3.4,4.7 -3.4,4.7 -5.5,-1.8" fill="#000000"/>
+          <polygon points="0,-14.5 3.6,-11.5 -3.6,-11.5" fill="#000000"/>
+          <polygon points="13.8,-4.5 12.2,1.2 9.4,-3.2" fill="#000000"/>
+          <polygon points="-13.8,-4.5 -9.4,-3.2 -12.2,1.2" fill="#000000"/>
+          <polygon points="8.5,11.8 3.5,13.8 6.4,9.2" fill="#000000"/>
+          <polygon points="-8.5,11.8 -6.4,9.2 -3.5,13.8" fill="#000000"/>
+          <line x1="0" y1="-5.8" x2="0" y2="-11.5" stroke="#000000" stroke-width="1.3"/>
+          <line x1="5.5" y1="-1.8" x2="9.6" y2="-3.2" stroke="#000000" stroke-width="1.3"/>
+          <line x1="-5.5" y1="-1.8" x2="-9.6" y2="-3.2" stroke="#000000" stroke-width="1.3"/>
+          <line x1="3.4" y1="4.7" x2="6.4" y2="9.2" stroke="#000000" stroke-width="1.3"/>
+          <line x1="-3.4" y1="4.7" x2="-6.4" y2="9.2" stroke="#000000" stroke-width="1.3"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="phone-frame" class="phone-frame" aria-label="OAT Dos Santos Project Mobile App">
+
+    <!-- 0. OPENING SPLASH SCREEN -->
+    <div id="oat-splash-screen" class="oat-splash-screen">
+      <div class="splash-stage">
+        <div class="splash-pitch-line"></div>
+        <div class="splash-net"></div>
+        <svg class="splash-ball" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+          <polygon points="20,10 28,16 25,26 15,26 12,16" fill="#000000"/>
+        </svg>
+        <div class="splash-oat-reveal">
+          <svg width="164" height="68" aria-hidden="true"><use href="#official-oat-logo"/></svg>
+          <div class="splash-oat-title">OAT</div>
+          <div class="splash-oat-sub">Dos Santos' Project</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tier-ambient-sheen"></div>
+
+    <!-- 1. STADIUM CANVAS -->
+    <div id="stadium-bg" class="stadium-bg">
+      <div class="stadium-spotlight"></div>
+      <div class="pitch-turf"></div>
+
+      <svg id="default-stadium-svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+        <defs>
+          <radialGradient id="stadiumFlood" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+            <stop offset="45%" stop-color="#a78bfa" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="dosSantosKit" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#191627"/>
+            <stop offset="56%" stop-color="#7C3AED"/>
+            <stop offset="100%" stop-color="#111018"/>
+          </linearGradient>
+        </defs>
+        <circle cx="70" cy="126" r="54" fill="url(#stadiumFlood)"/>
+        <circle cx="330" cy="126" r="54" fill="url(#stadiumFlood)"/>
+        <g class="player-silhouette">
+          <path d="M168 338 L224 336 L234 418 L164 420 Z" fill="url(#dosSantosKit)" stroke="rgba(255,255,255,0.22)" stroke-width="1.4"/>
+          <circle cx="196" cy="312" r="18" fill="#232530"/>
+          <text x="198" y="390" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="900" font-family="sans-serif">10</text>
+        </g>
+        <g class="ball-flight">
+          <circle cx="298" cy="248" r="15" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+          <polygon points="298,239 305,244 302,252 294,252 291,244" fill="#000000"/>
+        </g>
+      </svg>
+
+      <div class="stadium-vignette"></div>
+    </div>
+
+    <div id="toast-pill" class="toast-pill" role="status" aria-live="polite"></div>
+
+    <!-- 2. TOP HEADER WITH OFFICIAL OAT LOGO + INSTALL APP BUTTON -->
+    <header class="top-header">
+      <div class="header-main-row">
+        <button id="brand-logo-btn" type="button" class="oat-brand-lockup" aria-label="OAT Home">
+          <svg width="46" height="20" style="border-radius:999px;" aria-hidden="true"><use href="#official-oat-logo"/></svg>
+          <span class="oat-wordmark">OAT</span>
+        </button>
+
+        <div class="header-pills-group">
+          <button id="install-app-btn" type="button" class="ctrl-pill active-purple" title="Install OAT to Phone Home Screen">
+            <span>📲 Install</span>
+          </button>
+
+          <button id="diag-videos-switch" type="button" class="ctrl-pill">
+            <span class="live-pulse-dot"></span>
+            <span data-i18n="hdr_diag_videos">4-Stack</span>
+          </button>
+
+          <button id="diag-chooser-switch" type="button" class="ctrl-pill">
+            <span data-i18n="hdr_choose">Choose</span>
+          </button>
+
+          <button id="morph-ball-btn" type="button" class="ctrl-pill">
+            <span id="morph-btn-text" data-i18n="hdr_morph">Morph</span>
+          </button>
+
+          <button id="settings-open-btn" type="button" class="ctrl-pill" style="padding:0 7px;" aria-label="Settings">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="ball-control-bar" class="ball-control-bar">
+        <div class="bar-cluster">
+          <span style="color:var(--text-muted);font-weight:700;">Bounce:</span>
+          <button id="bounce-lr-btn" type="button" class="tiny-pill selected">L↔R</button>
+          <button id="bounce-free-btn" type="button" class="tiny-pill">360°</button>
+        </div>
+
+        <div class="bar-cluster">
+          <span style="color:var(--text-muted);font-weight:700;">Hide:</span>
+          <button type="button" class="tiny-pill timer-opt" data-sec="5">5s</button>
+          <button type="button" class="tiny-pill timer-opt selected" data-sec="10">10s</button>
+          <button type="button" class="tiny-pill timer-opt" data-sec="0">Off</button>
+        </div>
+
+        <button id="manual-hide-btn" type="button" class="tiny-pill" style="color:var(--text-main);">Hide</button>
+      </div>
+    </header>
+
+    <!-- 3. 4-EDGE MAGNETIC GOAL-NET TARGETS -->
+    <div id="goal-left" class="goal-zone goal-left"><div class="goal-net-box"><span class="goal-label" style="writing-mode:vertical-rl;transform:rotate(180deg);">LEFT GOAL</span></div></div>
+    <div id="goal-right" class="goal-zone goal-right"><div class="goal-net-box"><span class="goal-label" style="writing-mode:vertical-rl;">RIGHT GOAL</span></div></div>
+    <div id="goal-top" class="goal-zone goal-top"><div class="goal-net-box"><span class="goal-label">TOP GOAL</span></div></div>
+    <div id="goal-bottom" class="goal-zone goal-bottom"><div class="goal-net-box"><span class="goal-label">BOTTOM GOAL</span></div></div>
+
+    <!-- 4. ADAPTIVE NAVIGATION MENU -->
+    <nav id="nav-overlay" class="nav-overlay" aria-label="Primary OAT Navigation">
+      <svg id="diag-line-svg" class="diag-line-svg" viewBox="0 0 400 820" preserveAspectRatio="none">
+        <line x1="22" y1="126" x2="378" y2="650" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 4"/>
+      </svg>
+
+      <button type="button" class="nav-pill active" data-route="home"><span class="nav-dot"></span><span data-i18n="nav_home">Home</span></button>
+      <button type="button" class="nav-pill" data-route="market"><span class="nav-dot"></span><span data-i18n="nav_market">Goal Market</span></button>
+      <button type="button" class="nav-pill" data-route="matches"><span class="nav-dot"></span><span data-i18n="nav_matches">Matches</span></button>
+      <button type="button" class="nav-pill" data-route="stats"><span class="nav-dot"></span><span data-i18n="nav_stats">Stats</span></button>
+      <button type="button" class="nav-pill" data-route="profile"><span class="nav-dot"></span><span data-i18n="nav_profile">Profile</span></button>
+    </nav>
+
+    <!-- 5. BOUNCING & DRAGGABLE OAT ORB -->
+    <div id="oat-ball" class="oat-ball hidden-state" role="button" tabindex="0">
+      <div class="oat-ball-logo-badge"><svg width="30" height="13"><use href="#official-oat-logo"/></svg></div>
+      <span class="oat-ball-label">OAT</span>
+    </div>
+
+    <button id="restore-orb-tab" type="button" class="restore-orb-tab hidden">
+      <svg width="24" height="11"><use href="#official-oat-logo"/></svg>
+      <span>OAT</span>
+    </button>
+
+    <!-- 6. MAIN VIEWPORT STAGE -->
+    <div class="main-stage">
+
+      <!-- VIEW A: CLEAN DEDICATED HOME SCREEN -->
+      <section id="view-home" class="view-panel home-view">
+        <div class="oat-glass-card home-oat-manifesto">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="official-logo-shield" style="padding:2px 6px;border-radius:999px;"><svg width="32" height="14"><use href="#official-oat-logo"/></svg></span>
+              <span id="home-tier-pill" class="tag-badge purple" style="font-size:9px;">Standard Edition</span>
+            </div>
+            <button id="quick-dock-hint" type="button" class="tiny-pill" style="color:var(--purple-light);border:1px solid rgba(167,139,250,0.35);">● Orb Menu</button>
+          </div>
+          <h1 style="font-size:15.5px;font-weight:900;line-height:1.2;">OAT — One Athlete, Total Legacy</h1>
+          <p style="font-size:11px;color:var(--text-muted);line-height:1.42;margin-top:4px;" data-i18n="home_oat_desc">
+            A next-generation football ecosystem turning verified pitch moments, goals, and match highlights into living digital assets that connect players directly with fans and scouts.
+          </p>
+        </div>
+
+        <div class="oat-glass-card home-player-card">
+          <div class="home-player-portrait">
+            <svg width="66" height="76" viewBox="0 0 80 92" fill="none">
+              <circle cx="40" cy="24" r="13" fill="#272A3A" stroke="#A78BFA" stroke-width="1.5"/>
+              <path d="M18 82 C20 52, 60 52, 62 82 Z" fill="url(#dosSantosKit)" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
+              <text x="40" y="71" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="900" font-family="sans-serif">10</text>
+              <circle cx="59" cy="66" r="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+              <polygon points="59,61.5 62.5,64 61.2,68 56.8,68 55.5,64" fill="#000000"/>
+            </svg>
+          </div>
+
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span style="font-size:13px;font-weight:900;">Dos Santos • #10</span>
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:var(--purple);color:#fff;font-size:9px;font-weight:900;">✓</span>
+            </div>
+            <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">Captain &amp; Attacking Midfielder</div>
+            <div style="display:flex;align-items:center;gap:5px;margin-top:6px;">
+              <button id="home-open-vault-shortcut" type="button" class="tag-badge purple" style="font-size:9px;">Goals Vault →</button>
+              <button id="home-open-market-shortcut" type="button" class="tiny-pill" style="color:var(--text-main);">Goal Prices</button>
+            </div>
+          </div>
+
+          <button id="center-play-btn" type="button" class="center-play-btn" aria-label="Play or Pause Highlight">
+            <svg id="pause-glyph" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"></rect><rect x="14" y="5" width="4" height="14" rx="1.5"></rect></svg>
+            <svg id="play-glyph" class="hidden" style="margin-left:2px;" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+          </button>
+        </div>
+
+        <div class="oat-glass-card home-quote-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:9.5px;font-weight:900;letter-spacing:0.1em;color:var(--purple-light);">INSPIRATIONAL PITCH MINDSET</span>
+            <button id="next-quote-btn" type="button" class="tiny-pill" style="color:var(--text-main);">Next ↻</button>
+          </div>
+          <blockquote id="home-quote-text" style="font-size:11.5px;font-style:italic;font-weight:600;line-height:1.4;color:var(--text-main);">
+            “Every touch in training is an investment; every goal under the floodlights is proof.”
+          </blockquote>
+          <div id="home-quote-author" style="font-size:10px;font-weight:800;color:var(--purple-light);">— Dos Santos #10 • OAT Manifesto</div>
+        </div>
+      </section>
+
+      <!-- VIEW M: DEDICATED GOAL MARKET (Most Sold, Most Loved, Best Video Prices) -->
+      <section id="view-market" class="view-panel overlay-sheet hidden">
+        <div class="sheet-top">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="official-logo-shield" style="padding:3px 7px;border-radius:10px;"><svg width="34" height="15"><use href="#official-oat-logo"/></svg></span>
+            <div>
+              <h2 class="sheet-title" data-i18n="market_title">OAT Goal Market</h2>
+              <p class="sheet-subtitle" data-i18n="market_sub">Verified Goal Assets • Direct to Your Vault Room</p>
+            </div>
+          </div>
+          <button type="button" class="tiny-pill" style="color:var(--text-main);" data-nav-home>Back</button>
+        </div>
+        <div id="market-cards-list" style="display:flex;flex-direction:column;gap:9px;"></div>
+      </section>
+
+      <!-- VIEW V: DEDICATED GOALS BOUGHT VAULT ROOM -->
+      <section id="view-goals-vault" class="view-panel vault-room-view hidden">
+        <div class="sheet-top">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="official-logo-shield" style="padding:3px 7px;border-radius:10px;"><svg width="34" height="15"><use href="#official-oat-logo"/></svg></span>
+            <div>
+              <div style="font-size:9px;font-weight:900;letter-spacing:0.12em;color:var(--purple-light);">PRIVATE COLLECTOR ROOM</div>
+              <h2 class="sheet-title" style="font-size:15.5px;">Goals Bought Vault</h2>
+            </div>
+          </div>
+          <button id="exit-vault-to-profile-btn" type="button" class="tiny-pill selected">← Profile</button>
+        </div>
+
+        <div class="vault-screening-stage">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span id="vault-stage-badge" class="tag-badge purple" style="background:rgba(0,0,0,0.65);color:#FFFFFF;">SCREENING • 4K MASTER</span>
+            <span id="vault-cert-hash" style="font-size:9.5px;font-family:monospace;color:#E9D5FF;">CERT #OAT-88V</span>
+          </div>
+
+          <div style="margin:8px 0;">
+            <div id="vault-now-title" style="font-size:14.5px;font-weight:900;line-height:1.25;">88' Volley Winner vs. Kinondoni Utd</div>
+            <div id="vault-now-meta" style="font-size:10.5px;color:#E9D5FF;margin-top:3px;">Dos Santos #10 • 00:45 • Owned Master Copy</div>
+          </div>
+
+          <div class="vault-angle-row" role="tablist">
+            <button type="button" class="vault-angle-chip active" data-angle="Behind Goal Cam">Behind Goal Cam</button>
+            <button type="button" class="vault-angle-chip" data-angle="Spider-Cam 4K">Spider-Cam 4K</button>
+            <button type="button" class="vault-angle-chip" data-angle="Touchline Slow-Mo">Touchline Slow-Mo</button>
+            <button type="button" class="vault-angle-chip" data-angle="Tactical Aerial">Tactical Aerial</button>
+          </div>
+        </div>
+
+        <div class="metrics-grid-two">
+          <div class="metric-box"><div id="vault-owned-count" class="metric-num">14</div><div class="metric-lbl">Owned Goal Videos</div></div>
+          <div class="metric-box"><div id="vault-total-value" class="metric-num">$215</div><div class="metric-lbl">Vault Portfolio Value</div></div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:11px;font-weight:800;">YOUR OWNED GOAL VIDEOS (TAP TO SCREEN)</span>
+          <button id="vault-buy-more-btn" type="button" class="tiny-pill selected">+ Buy More</button>
+        </div>
+
+        <div id="vault-goals-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </section>
+
+      <!-- VIEW B: DIAGONAL ROLLING VIDEOS FEED (4-Stack) -->
+      <section id="view-videos" class="view-panel videos-view hidden">
+        <div class="videos-separate-menu">
+          <div class="vmenu-top-row">
+            <div><div style="font-size:12px;font-weight:800;">Diagonal Videos • 4-Stack Stream</div></div>
+            <button id="vstream-exit-btn" type="button" class="tiny-pill" style="color:var(--text-main);" data-i18n="nav_home">Home</button>
+          </div>
+        </div>
+        <div id="roll-viewport" class="roll-viewport">
+          <div id="stacks-canvas" class="stacks-canvas"></div>
+          <div class="bottom-disappear-mask"></div>
+        </div>
+      </section>
+
+      <!-- VIEW B2: DIAGONAL VIDEO CHOOSER -->
+      <section id="view-chooser" class="view-panel chooser-view hidden">
+        <div class="chooser-header-bar">
+          <div style="font-size:12px;font-weight:800;" data-i18n="chooser_title">Diagonal Video Chooser</div>
+          <button id="chooser-home-btn" type="button" class="tiny-pill" style="color:var(--text-main);" data-i18n="nav_home">Home</button>
+        </div>
+        <div id="chooser-track-stage" class="chooser-track-stage">
+          <div id="chooser-deck-layer" style="position:absolute;inset:0;"></div>
+        </div>
+      </section>
+
+      <!-- VIEW C: MATCHES -->
+      <section id="view-matches" class="view-panel overlay-sheet hidden">
+        <div class="sheet-top">
+          <div><h2 class="sheet-title">Match Fixtures &amp; Results</h2><p class="sheet-subtitle">Dos Santos' Project • Verified Pitch Record</p></div>
+          <button type="button" class="tiny-pill" style="color:var(--text-main);" data-nav-home>Back</button>
+        </div>
+        <div class="list-tile"><div><div style="font-size:12.5px;font-weight:700;">UDSM Select vs. Kinondoni Utd</div><div style="font-size:10.5px;color:var(--text-muted);">FT • 2 - 1 (Dos Santos 88' Volley Winner)</div></div><span class="tag-badge purple">WIN</span></div>
+        <div class="list-tile"><div><div style="font-size:12.5px;font-weight:700;">Mabibo FC vs. Ilala Rovers</div><div style="font-size:10.5px;color:var(--text-muted);">FT • 3 - 0 (2 Goals, 1 Assist)</div></div><span class="tag-badge purple">WIN</span></div>
+      </section>
+
+      <!-- VIEW D: STATS -->
+      <section id="view-stats" class="view-panel overlay-sheet hidden">
+        <div class="sheet-top">
+          <div><h2 class="sheet-title">Performance &amp; Milestone Stats</h2><p class="sheet-subtitle">Season 2026 • Verified Output</p></div>
+          <button type="button" class="tiny-pill" style="color:var(--text-main);" data-nav-home>Back</button>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-box"><div id="stats-goals-num" class="metric-num">14</div><div class="metric-lbl">Goals Bought</div></div>
+          <div class="metric-box"><div class="metric-num">09</div><div class="metric-lbl">Assists</div></div>
+          <div class="metric-box"><div class="metric-num">68%</div><div class="metric-lbl">Shot Acc.</div></div>
+        </div>
+      </section>
+
+      <!-- VIEW E: PROFILE (With Clickable "Goals Bought" -> Enters Private Vault Room) -->
+      <section id="view-profile" class="view-panel overlay-sheet hidden">
+        <div class="sheet-top">
+          <div style="font-size:11px;font-weight:800;color:var(--purple);letter-spacing:0.06em;">OAT ATHLETE PROFILES</div>
+          <button type="button" class="tiny-pill" style="color:var(--text-main);" data-nav-home>Back</button>
+        </div>
+
+        <div class="profile-hero">
+          <div class="profile-avatar"><span>#10</span><span style="font-size:8px;opacity:0.85;">OAT</span></div>
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <h2 class="sheet-title" style="font-size:16px;">Dos Santos (#10)</h2>
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--purple);color:#fff;font-size:10px;font-weight:900;">✓</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);font-weight:600;margin-top:2px;">Captain &amp; Attacking Midfielder</div>
+            <div class="profile-tags">
+              <span class="tag-badge purple">Jersey #10</span>
+              <span class="tag-badge">Dos Santos' Project</span>
+              <span class="tag-badge">Dar es Salaam</span>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:11.5px;color:var(--text-muted);line-height:1.45;">
+          Building a verified football legacy from Dar es Salaam to the world. Every match logged, every goal earned on the pitch, every asset built beyond it.
+        </p>
+
+        <!-- CLICKABLE "GOALS BOUGHT" -> OPENS DEDICATED PRIVATE COLLECTOR VAULT ROOM -->
+        <div class="metrics-grid-two">
+          <div class="metric-box"><div class="metric-num">18</div><div class="metric-lbl">Matches</div></div>
+
+          <button id="open-goals-vault-btn" type="button" class="metric-box clickable-goals-box">
+            <div id="profile-goals-num" class="metric-num">14</div>
+            <div class="metric-lbl" style="color:var(--purple-light);font-weight:800;">Goals Bought →</div>
+            <div style="font-size:8.5px;color:var(--text-muted);margin-top:2px;">Tap to enter Vault Room</div>
+          </button>
+        </div>
+
+        <div class="profile-cta-row">
+          <button id="profile-msg-btn" type="button" class="profile-btn">Message</button>
+          <button id="profile-tiers-btn" type="button" class="profile-btn primary">Tiers ($10+)</button>
+        </div>
+
+        <div class="list-tile" style="border-color:rgba(124,58,237,0.45);">
+          <div>
+            <div style="font-size:11px;font-weight:800;" data-i18n="sub_membership">Membership Tier</div>
+            <div id="active-tier-label" style="font-size:10px;color:var(--text-muted);margin-top:2px;">Standard Edition • Normal ($10), VIP ($40), VVIP ($100)</div>
+          </div>
+          <button id="open-tiers-from-profile" type="button" class="tag-badge purple" data-i18n="btn_upgrade">Upgrade</button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 7. BOTTOM SCRUBBER & 5-BUTTON ACTION BAR -->
+    <footer class="bottom-dock">
+      <div class="scrubber-section">
+        <div class="scrubber-header">
+          <span id="time-now">00:12</span>
+          <div class="scrubber-status">
+            <span class="live-pulse-dot" style="flex-shrink:0;"></span>
+            <span id="scrubber-caption">00:45 • LIVE • Dos Santos scores!</span>
+          </div>
+          <span id="time-end">00:45</span>
+        </div>
+        <input id="video-scrubber" type="range" min="0" max="45" value="12" class="timeline-slider">
+      </div>
+
+      <div class="five-action-bar" role="toolbar">
+        <button id="act-buy" type="button" class="act-btn buy-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="act-lbl" data-i18n="act_buy">Buy</span>
+        </button>
+
+        <button id="act-views" type="button" class="act-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          <span id="views-counter" class="act-lbl">24.8K</span>
+        </button>
+
+        <button id="act-likes" type="button" class="act-btn">
+          <svg id="like-heart-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span id="likes-counter" class="act-lbl">4,210</span>
+        </button>
+
+        <button id="act-comments" type="button" class="act-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span id="comments-counter" class="act-lbl">318</span>
+        </button>
+
+        <button id="act-share" type="button" class="act-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <span class="act-lbl" data-i18n="act_share">Share</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- 8. SLIDE-UP MODAL DRAWER -->
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="sheet-top">
+          <h3 id="modal-title" class="sheet-title">Details</h3>
+          <button id="modal-close-btn" type="button" class="tiny-pill" style="color:var(--text-main);">Close</button>
+        </div>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // 0. PWA SERVICE WORKER REGISTRATION & NATIVE INSTALL PROMPT HANDLER
+      // =========================================================================
+      var deferredInstallPrompt = null;
+      var installAppBtn = document.getElementById('install-app-btn');
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installAppBtn) {
+          installAppBtn.innerHTML = '<span>📲 Install App</span>';
+        }
+      });
+
+      window.addEventListener('appinstalled', function () {
+        deferredInstallPrompt = null;
+        if (installAppBtn) {
+          installAppBtn.innerHTML = '<span>✓ Installed</span>';
+        }
+        showToast('OAT installed to your phone home screen!');
+      });
+
+      // =========================================================================
+      // 1. OPENING SPLASH SEQUENCE
+      // =========================================================================
+      var splashScreen = document.getElementById('oat-splash-screen');
+      if (splashScreen) {
+        setTimeout(function () {
+          splashScreen.classList.add('fade-out');
+          setTimeout(function () {
+            splashScreen.classList.add('hidden');
+          }, 620);
+        }, 2850);
+      }
+
+      // =========================================================================
+      // 2. DOM REFERENCES & PERSISTENT STATE
+      // =========================================================================
+      var STORAGE_KEY = 'oat_app_state_v1';
+      var phoneFrame = document.getElementById('phone-frame');
+      var stadiumBg = document.getElementById('stadium-bg');
+      var toastPill = document.getElementById('toast-pill');
+
+      var brandLogoBtn = document.getElementById('brand-logo-btn');
+      var diagVideosSwitch = document.getElementById('diag-videos-switch');
+      var diagChooserSwitch = document.getElementById('diag-chooser-switch');
+      var ballControlBar = document.getElementById('ball-control-bar');
+      var settingsOpenBtn = document.getElementById('settings-open-btn');
+      var morphBallBtn = document.getElementById('morph-ball-btn');
+      var morphBtnText = document.getElementById('morph-btn-text');
+      var bounceLrBtn = document.getElementById('bounce-lr-btn');
+      var bounceFreeBtn = document.getElementById('bounce-free-btn');
+      var timerOptBtns = Array.prototype.slice.call(document.querySelectorAll('.timer-opt'));
+      var manualHideBtn = document.getElementById('manual-hide-btn');
+      var restoreOrbTab = document.getElementById('restore-orb-tab');
+
+      var navOverlay = document.getElementById('nav-overlay');
+      var diagLineSvg = document.getElementById('diag-line-svg');
+      var navPills = Array.prototype.slice.call(document.querySelectorAll('.nav-pill'));
+      var oatBall = document.getElementById('oat-ball');
+      var goals = {
+        left: document.getElementById('goal-left'),
+        right: document.getElementById('goal-right'),
+        top: document.getElementById('goal-top'),
+        bottom: document.getElementById('goal-bottom')
+      };
+
+      var viewPanels = {
+        home: document.getElementById('view-home'),
+        market: document.getElementById('view-market'),
+        'goals-vault': document.getElementById('view-goals-vault'),
+        videos: document.getElementById('view-videos'),
+        chooser: document.getElementById('view-chooser'),
+        matches: document.getElementById('view-matches'),
+        stats: document.getElementById('view-stats'),
+        profile: document.getElementById('view-profile')
+      };
+
+      var centerPlayBtn = document.getElementById('center-play-btn');
+      var pauseGlyph = document.getElementById('pause-glyph');
+      var playGlyph = document.getElementById('play-glyph');
+      var videoScrubber = document.getElementById('video-scrubber');
+      var timeNowEl = document.getElementById('time-now');
+      var timeEndEl = document.getElementById('time-end');
+      var scrubberCaptionEl = document.getElementById('scrubber-caption');
+
+      var actBuy = document.getElementById('act-buy');
+      var actViews = document.getElementById('act-views');
+      var actLikes = document.getElementById('act-likes');
+      var likeHeartIcon = document.getElementById('like-heart-icon');
+      var likesCounter = document.getElementById('likes-counter');
+      var actComments = document.getElementById('act-comments');
+      var commentsCounter = document.getElementById('comments-counter');
+      var actShare = document.getElementById('act-share');
+
+      var modalBackdrop = document.getElementById('modal-backdrop');
+      var modalTitle = document.getElementById('modal-title');
+      var modalBody = document.getElementById('modal-body');
+      var modalCloseBtn = document.getElementById('modal-close-btn');
+
+      var activeRoute = 'home';
+      var currentLang = 'en';
+      var currentTheme = 'dark';
+      var currentTierKey = 'standard';
+      var isPlaying = true;
+      var currentSec = 12;
+      var totalSec = 45;
+      var isLiked = false;
+      var likesVal = 4210;
+      var commentsVal = 318;
+      var commentsList = [
+        { user: 'Kelvin_TZ', msg: 'That volley from Dos Santos #10 is pure precision!' },
+        { user: 'Amina_DSM', msg: 'Installed OAT on my Android — feels just like a native app!' }
+      ];
+
+      var ownedGoalsList = [
+        { id: 'goal-88-volley', title: "88' Volley Winner vs. Kinondoni Utd", match: 'UDSM Select vs. Kinondoni Utd', dur: 45, price: 25, cert: '#OAT-88V', badge: 'MOST SOLD' },
+        { id: 'goal-freekick', title: 'Top-Corner Free Kick • Mabibo Derby', match: 'Mabibo FC vs. Ilala Rovers', dur: 32, price: 20, cert: '#OAT-FK10', badge: 'MOST LOVED' },
+        { id: 'goal-rocket-25', title: 'Weak-Foot Rocket From 25 Yards', match: 'Dar Cup Quarterfinal', dur: 35, price: 35, cert: '#OAT-25R', badge: 'BEST VIDEO' }
+      ];
+      var activeVaultGoalIdx = 0;
+      var activeVaultAngle = 'Behind Goal Cam';
+
+      var goalMarketCatalog = [
+        { id: 'mkt-most-sold', categoryBadge: '🔥 MOST SOLD', title: "88' Volley Winner vs. Kinondoni Utd", subtitle: '1,420 Collectors Own This • 4K Master + Behind-Goal Angle', price: 25, dur: 45, cert: '#OAT-88V', featured: false },
+        { id: 'mkt-most-loved', categoryBadge: '💜 MOST LOVED', title: 'Top-Corner Free Kick • Mabibo Derby', subtitle: '98.4% Fan Heart Rating • Slow-Mo Net Ripple Edition', price: 20, dur: 32, cert: '#OAT-FK10', featured: false },
+        { id: 'mkt-best-video', categoryBadge: '👑 BEST VIDEO', title: 'Weak-Foot Rocket From 25 Yards (Director’s Cut)', subtitle: '4 Multi-Camera Angles + Stadium Mic Audio + Scout Telemetry', price: 35, dur: 35, cert: '#OAT-25R', featured: true }
+      ];
+
+      function saveAppState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            currentLang: currentLang,
+            currentTheme: currentTheme,
+            currentTierKey: currentTierKey,
+            isLiked: isLiked,
+            likesVal: likesVal,
+            commentsVal: commentsVal,
+            commentsList: commentsList,
+            ownedGoalsList: ownedGoalsList
+          }));
+        } catch (e) {}
+      }
+
+      function loadAppState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed.currentLang) currentLang = parsed.currentLang;
+          if (parsed.currentTheme) currentTheme = parsed.currentTheme;
+          if (parsed.currentTierKey) currentTierKey = parsed.currentTierKey;
+          if (typeof parsed.isLiked === 'boolean') isLiked = parsed.isLiked;
+          if (typeof parsed.likesVal === 'number') likesVal = parsed.likesVal;
+          if (typeof parsed.commentsVal === 'number') commentsVal = parsed.commentsVal;
+          if (Array.isArray(parsed.commentsList)) commentsList = parsed.commentsList;
+          if (Array.isArray(parsed.ownedGoalsList) && parsed.ownedGoalsList.length > 0) ownedGoalsList = parsed.ownedGoalsList;
+        } catch (e) {}
+      }
+      loadAppState();
+
+      function openInstallGuideModal() {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice.then(function () { deferredInstallPrompt = null; });
+          return;
+        }
+        openModal(
+          'Install OAT on Your Phone (No APK Errors)',
+          '<div style="display:flex;flex-direction:column;gap:10px;">' +
+          '  <div style="display:flex;align-items:center;gap:10px;background:#000000;border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:10px 12px;">' +
+          '    <svg width="54" height="24"><use href="#official-oat-logo"/></svg>' +
+          '    <div><div style="font-size:12.5px;font-weight:900;color:#FFFFFF;">OAT — Home Screen Icon Ready</div><div style="font-size:10px;color:#A78BFA;">Standalone full-screen app • Zero APK signature issues</div></div>' +
+          '  </div>' +
+          '  <div class="list-tile" style="flex-direction:column;align-items:flex-start;gap:4px;">' +
+          '    <div style="font-size:11.5px;font-weight:800;">Android (Chrome / Edge / Brave):</div>' +
+          '    <div style="font-size:10.5px;color:var(--text-muted);line-height:1.4;">1. Host this folder on any free HTTPS host (GitHub Pages, Netlify, or Vercel).<br>2. Open the HTTPS link in <b>Chrome</b> on your phone.<br>3. Tap top-right <b>⋮ Menu</b> → <b>Install app</b> (or <b>Add to Home screen</b>).<br>4. OAT installs right beside WhatsApp, Instagram &amp; TikTok with your exact logo!</div>' +
+          '  </div>' +
+          '  <div class="list-tile" style="flex-direction:column;align-items:flex-start;gap:4px;">' +
+          '    <div style="font-size:11.5px;font-weight:800;">iPhone (Safari):</div>' +
+          '    <div style="font-size:10.5px;color:var(--text-muted);line-height:1.4;">Tap <b>Share (□↑)</b> → <b>Add to Home Screen</b> → <b>Add</b>.</div>' +
+          '  </div>' +
+          '</div>'
+        );
+      }
+
+      if (installAppBtn) installAppBtn.addEventListener('click', openInstallGuideModal);
+
+      function applyTierUiShine(tierKey, labelText) {
+        currentTierKey = tierKey;
+        phoneFrame.classList.remove('tier-normal', 'tier-vip', 'tier-vvip');
+        if (tierKey === 'normal') phoneFrame.classList.add('tier-normal');
+        else if (tierKey === 'vip') phoneFrame.classList.add('tier-vip');
+        else if (tierKey === 'vvip') phoneFrame.classList.add('tier-vvip');
+
+        var badgeName =
+          tierKey === 'normal' ? 'Normal Tactical UI' :
+          tierKey === 'vip' ? 'VIP Royal Broadcast' :
+          tierKey === 'vvip' ? 'VVIP Imperial Crown' : 'Standard Edition';
+
+        var homeTierPill = document.getElementById('home-tier-pill');
+        if (homeTierPill) homeTierPill.textContent = badgeName;
+        var activeTierLbl = document.getElementById('active-tier-label');
+        if (activeTierLbl) activeTierLbl.textContent = (labelText || badgeName) + ' • Active UI Theme';
+        refreshScrubber();
+        saveAppState();
+      }
+
+      var translations = {
+        en: {
+          hdr_diag_videos: '4-Stack', hdr_choose: 'Choose', hdr_morph: 'Morph',
+          nav_home: 'Home', nav_market: 'Goal Market', nav_matches: 'Matches', nav_stats: 'Stats', nav_profile: 'Profile',
+          act_buy: 'Buy', act_share: 'Share',
+          home_oat_desc: 'A next-generation football ecosystem turning verified pitch moments, goals, and match highlights into living digital assets that connect players directly with fans and scouts.',
+          market_title: 'OAT Goal Market', market_sub: 'Verified Goal Assets • Direct to Your Vault Room',
+          chooser_title: 'Diagonal Video Chooser', sub_membership: 'Membership Tier', btn_upgrade: 'Upgrade',
+          settings_title: 'OAT App Settings', tiers_title: "Dos Santos' Project Tiers",
+          tier_normal_name: 'Normal Supporter', tier_vip_name: 'VIP Insider', tier_vvip_name: 'VVIP Executive Crown', select_tier: 'Select Plan'
+        },
+        sw: {
+          hdr_diag_videos: 'Mshazari', hdr_choose: 'Chagua', hdr_morph: 'Mpira',
+          nav_home: 'Nyumbani', nav_market: 'Soko la Magoli', nav_matches: 'Mechi', nav_stats: 'Takwimu', nav_profile: 'Wasifu',
+          act_buy: 'Nunua', act_share: 'Shiriki',
+          home_oat_desc: 'Mfumo wa kisasa wa soka unaogeuza magoli na matukio halisi ya uwanjani kuwa mali za kidijitali zinazowaunganisha wachezaji moja kwa moja na mashabiki na skauti.',
+          market_title: 'Soko la Video za Magoli', market_sub: 'Bei za Magoli • Huingia Moja kwa Moja Chumbani Kwako',
+          chooser_title: 'Kichagua Video za Mshazari', sub_membership: 'Daraja la Uanachama', btn_upgrade: 'Pandisha',
+          settings_title: 'Mipangilio ya OAT', tiers_title: "Madaraja ya Dos Santos' Project",
+          tier_normal_name: 'Mshabiki wa Kawaida (Normal)', tier_vip_name: 'Mwanachama VIP', tier_vvip_name: 'Taji la Kifahari VVIP', select_tier: 'Chagua Mpango'
+        }
+      };
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        var dict = translations[lang] || translations.en;
+        Array.prototype.slice.call(document.querySelectorAll('[data-i18n]')).forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        renderChooserCards();
+        renderGoalMarket();
+        saveAppState();
+      }
+
+      function applyTheme(theme) {
+        currentTheme = theme;
+        phoneFrame.classList.toggle('light-theme', theme === 'light');
+        saveAppState();
+      }
+
+      function renderGoalMarket() {
+        var container = document.getElementById('market-cards-list');
+        if (!container) return;
+        container.innerHTML = '';
+        goalMarketCatalog.forEach(function (item) {
+          var isOwned = ownedGoalsList.some(function (g) { return g.cert === item.cert; });
+          var card = document.createElement('div');
+          card.className = 'market-card ' + (item.featured ? 'featured-best' : '');
+          card.innerHTML =
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><span class="tag-badge purple" style="font-size:9px;">' + item.categoryBadge + '</span><div class="market-price-tag">$' + item.price + '</div></div>' +
+            '<div><div style="font-size:13px;font-weight:900;">' + item.title + '</div><div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">' + item.subtitle + '</div></div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;"><span style="font-size:9.5px;font-family:monospace;color:var(--purple-light);">' + item.cert + ' • 00:' + item.dur + '</span><button type="button" class="profile-btn ' + (isOwned ? '' : 'primary') + '" style="padding:6px 12px;font-size:10.5px;">' + (isOwned ? 'Open in Vault Room →' : 'Buy Goal ($' + item.price + ')') + '</button></div>';
+          card.querySelector('button').addEventListener('click', function () {
+            if (!isOwned) {
+              ownedGoalsList.unshift({ id: item.id, title: item.title, match: "Dos Santos' Project • Verified Goal", dur: item.dur, price: item.price, cert: item.cert, badge: item.categoryBadge });
+              saveAppState();
+              syncGoalsBoughtCounters();
+              showToast('Purchased! Entering your Goals Bought Vault Room...');
+            }
+            activeVaultGoalIdx = 0;
+            renderGoalsVaultRoom();
+            switchRoute('goals-vault');
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function syncGoalsBoughtCounters() {
+        var count = Math.max(14, ownedGoalsList.length + 11);
+        var pNum = document.getElementById('profile-goals-num');
+        var sNum = document.getElementById('stats-goals-num');
+        if (pNum) pNum.textContent = String(count);
+        if (sNum) sNum.textContent = String(count);
+      }
+
+      function renderGoalsVaultRoom() {
+        var currentGoal = ownedGoalsList[activeVaultGoalIdx] || ownedGoalsList[0];
+        document.getElementById('vault-stage-badge').textContent = 'SCREENING • ' + activeVaultAngle.toUpperCase();
+        document.getElementById('vault-cert-hash').textContent = 'CERT ' + currentGoal.cert;
+        document.getElementById('vault-now-title').textContent = currentGoal.title;
+        document.getElementById('vault-now-meta').textContent = currentGoal.match + ' • 00:' + currentGoal.dur + ' • Master Owned';
+
+        var totalVal = ownedGoalsList.reduce(function (acc, g) { return acc + (g.price || 20); }, 135);
+        document.getElementById('vault-owned-count').textContent = String(Math.max(14, ownedGoalsList.length + 11));
+        document.getElementById('vault-total-value').textContent = '$' + totalVal;
+
+        var listEl = document.getElementById('vault-goals-list');
+        listEl.innerHTML = '';
+        ownedGoalsList.forEach(function (goal, idx) {
+          var tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'vault-goal-tile ' + (idx === activeVaultGoalIdx ? 'now-screening' : '');
+          tile.innerHTML =
+            '<div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">' +
+            '  <div class="stack-thumb-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6,4 20,12 6,20"></polygon></svg><span style="font-size:8px;font-weight:800;margin-top:2px;">00:' + goal.dur + '</span></div>' +
+            '  <div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:5px;"><span class="tag-badge purple" style="padding:1px 6px;font-size:8.5px;">' + goal.badge + '</span><span style="font-size:9.5px;font-family:monospace;color:var(--text-muted);">' + goal.cert + '</span></div><div style="font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">' + goal.title + '</div></div>' +
+            '</div>' +
+            '<span class="tag-badge ' + (idx === activeVaultGoalIdx ? 'purple' : '') + '">' + (idx === activeVaultGoalIdx ? 'PLAYING' : 'WATCH') + '</span>';
+          tile.addEventListener('click', function () {
+            activeVaultGoalIdx = idx;
+            totalSec = goal.dur;
+            currentSec = 0;
+            scrubberCaptionEl.textContent = 'VAULT • ' + activeVaultAngle + ' • ' + goal.title;
+            refreshScrubber();
+            setPlaying(true);
+            renderGoalsVaultRoom();
+            showToast('Screening in Vault Room: ' + goal.title);
+          });
+          listEl.appendChild(tile);
+        });
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll('.vault-angle-chip')).forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          Array.prototype.slice.call(document.querySelectorAll('.vault-angle-chip')).forEach(function (c) { c.classList.remove('active'); });
+          chip.classList.add('active');
+          activeVaultAngle = chip.getAttribute('data-angle');
+          renderGoalsVaultRoom();
+        });
+      });
+
+      document.getElementById('open-goals-vault-btn').addEventListener('click', function () { renderGoalsVaultRoom(); switchRoute('goals-vault'); });
+      document.getElementById('home-open-vault-shortcut').addEventListener('click', function () { renderGoalsVaultRoom(); switchRoute('goals-vault'); });
+      document.getElementById('home-open-market-shortcut').addEventListener('click', function () { renderGoalMarket(); switchRoute('market'); });
+      document.getElementById('exit-vault-to-profile-btn').addEventListener('click', function () { switchRoute('profile'); });
+      document.getElementById('vault-buy-more-btn').addEventListener('click', function () { renderGoalMarket(); switchRoute('market'); });
+
+      var inspirationalQuotes = [
+        { text: '“Every touch in training is an investment; every goal under the floodlights is proof.”', author: '— Dos Santos #10 • OAT Manifesto' },
+        { text: '“Pressure is a privilege reserved for players brave enough to ask for the ball in the 88th minute.”', author: '— OAT Pitch Mindset' },
+        { text: '“Talent opens the stadium gates, but relentless discipline builds an unstoppable legacy.”', author: '— One Athlete, Total Legacy' }
+      ];
+      var quoteIdx = 0;
+      document.getElementById('next-quote-btn').addEventListener('click', function () {
+        quoteIdx = (quoteIdx + 1) % inspirationalQuotes.length;
+        document.getElementById('home-quote-text').textContent = inspirationalQuotes[quoteIdx].text;
+        document.getElementById('home-quote-author').textContent = inspirationalQuotes[quoteIdx].author;
+      });
+
+      function openSettingsModal() {
+        var dict = translations[currentLang];
+        openModal(
+          dict.settings_title,
+          '<div style="display:flex;flex-direction:column;gap:10px;">' +
+          '  <div class="setting-row"><div><div style="font-size:12px;font-weight:800;">Language / Lugha</div></div><div class="seg-switch"><button type="button" class="seg-btn ' + (currentLang === 'en' ? 'active' : '') + '" data-set-lang="en">English</button><button type="button" class="seg-btn ' + (currentLang === 'sw' ? 'active' : '') + '" data-set-lang="sw">Kiswahili</button></div></div>' +
+          '  <div class="setting-row"><div><div style="font-size:12px;font-weight:800;">Appearance Theme</div></div><div class="seg-switch"><button type="button" class="seg-btn ' + (currentTheme === 'dark' ? 'active' : '') + '" data-set-theme="dark">Dark</button><button type="button" class="seg-btn ' + (currentTheme === 'light' ? 'active' : '') + '" data-set-theme="light">Light</button></div></div>' +
+          '  <button id="settings-install-btn" type="button" class="profile-btn primary">📲 Install OAT App on Phone Home Screen</button>' +
+          '</div>'
+        );
+        Array.prototype.slice.call(modalBody.querySelectorAll('[data-set-lang]')).forEach(function (b) { b.addEventListener('click', function () { applyLanguage(b.getAttribute('data-set-lang')); openSettingsModal(); }); });
+        Array.prototype.slice.call(modalBody.querySelectorAll('[data-set-theme]')).forEach(function (b) { b.addEventListener('click', function () { applyTheme(b.getAttribute('data-set-theme')); openSettingsModal(); }); });
+        document.getElementById('settings-install-btn').addEventListener('click', openInstallGuideModal);
+      }
+      settingsOpenBtn.addEventListener('click', openSettingsModal);
+
+      // =========================================================================
+      // 3. ADAPTIVE NAVIGATION, BOUNCING ORB & GOAL-NET DOCKING
+      // =========================================================================
+      var dockMode = 'diagonal';
+      var bounceMode = 'lr';
+      var autoHideSeconds = 10;
+      var isUiHidden = false;
+      var inactivityTimer = null;
+      var ballSize = 64, ballX = 165, ballY = 340, ballVx = 115, ballVy = 88;
+      var isDraggingBall = false, dragMoved = false, dragOffsetX = 0, dragOffsetY = 0, armedGoalEdge = null;
+
+      var toastTimeout = null;
+      function showToast(text) {
+        toastPill.textContent = text;
+        toastPill.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () { toastPill.classList.remove('show'); }, 2100);
+      }
+
+      function setHiddenState(hidden) {
+        isUiHidden = Boolean(hidden);
+        if (isUiHidden) {
+          navOverlay.classList.add('auto-hidden');
+          oatBall.classList.add('hidden-state');
+          ballControlBar.classList.add('bar-collapsed');
+          restoreOrbTab.classList.remove('hidden');
+          manualHideBtn.textContent = 'Show';
+        } else {
+          restoreOrbTab.classList.add('hidden');
+          manualHideBtn.textContent = 'Hide';
+          ballControlBar.classList.remove('bar-collapsed');
+          applyDockLayout(dockMode, true);
+          resetInactivityTimer();
+        }
+      }
+
+      function resetInactivityTimer() {
+        clearTimeout(inactivityTimer);
+        if (autoHideSeconds > 0 && !isUiHidden) {
+          inactivityTimer = setTimeout(function () { setHiddenState(true); }, autoHideSeconds * 1000);
+        }
+      }
+
+      timerOptBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          timerOptBtns.forEach(function (b) { b.classList.remove('selected'); });
+          btn.classList.add('selected');
+          autoHideSeconds = Number(btn.getAttribute('data-sec'));
+          resetInactivityTimer();
+        });
+      });
+
+      manualHideBtn.addEventListener('click', function () { setHiddenState(!isUiHidden); });
+      restoreOrbTab.addEventListener('click', function () { setHiddenState(false); });
+      phoneFrame.addEventListener('pointerdown', function () { if (!isUiHidden) resetInactivityTimer(); });
+
+      function positionPillsForMode(mode) {
+        var diagCoords = [
+          { top: '16%', left: '6%' }, { top: '26%', left: '19%' }, { top: '38%', left: '34%' }, { top: '51%', left: '50%' }, { top: '63%', left: '64%' }
+        ];
+        var leftCoords = [
+          { top: '22%', left: '10px' }, { top: '31%', left: '10px' }, { top: '40%', left: '10px' }, { top: '49%', left: '10px' }, { top: '58%', left: '10px' }
+        ];
+        var rightCoords = [
+          { top: '22%', left: 'calc(100% - 112px)' }, { top: '31%', left: 'calc(100% - 112px)' }, { top: '40%', left: 'calc(100% - 112px)' }, { top: '49%', left: 'calc(100% - 112px)' }, { top: '58%', left: 'calc(100% - 112px)' }
+        ];
+        var topCoords = [
+          { top: '92px', left: '6px' }, { top: '92px', left: '21%' }, { top: '92px', left: '43%' }, { top: '92px', left: '62%' }, { top: '92px', left: '80%' }
+        ];
+        var bottomCoords = [
+          { top: 'calc(100% - 178px)', left: '6px' }, { top: 'calc(100% - 178px)', left: '21%' }, { top: 'calc(100% - 178px)', left: '43%' }, { top: 'calc(100% - 178px)', left: '62%' }, { top: 'calc(100% - 178px)', left: '80%' }
+        ];
+        var activeCoords = mode === 'left' ? leftCoords : mode === 'right' ? rightCoords : mode === 'top' ? topCoords : mode === 'bottom' ? bottomCoords : diagCoords;
+        navPills.forEach(function (pill, idx) {
+          var pos = activeCoords[idx] || diagCoords[0];
+          pill.style.top = pos.top;
+          pill.style.left = pos.left;
+          pill.style.transform = 'scale(1)';
+          pill.style.opacity = '1';
+          pill.style.pointerEvents = 'auto';
+        });
+      }
+
+      function applyDockLayout(mode, skipBallReposition) {
+        dockMode = mode;
+        var frameW = phoneFrame.clientWidth || 400;
+        var frameH = phoneFrame.clientHeight || 820;
+        if (mode === 'morphed') {
+          diagLineSvg.style.opacity = '0';
+          navOverlay.classList.remove('auto-hidden');
+          navPills.forEach(function (pill) {
+            pill.style.top = (ballY + 14) + 'px';
+            pill.style.left = (ballX + 4) + 'px';
+            pill.style.transform = 'scale(0.18)';
+            pill.style.opacity = '0';
+            pill.style.pointerEvents = 'none';
+          });
+          oatBall.classList.remove('hidden-state');
+          morphBtnText.textContent = 'Expand';
+          if (!skipBallReposition) {
+            ballX = Math.max(16, Math.min(frameW - ballSize - 16, frameW * 0.5 - ballSize * 0.5));
+            ballY = Math.max(115, Math.min(frameH - 210, frameH * 0.42));
+            renderBallTransform();
+          }
+          return;
+        }
+        navOverlay.classList.remove('auto-hidden');
+        diagLineSvg.style.opacity = mode === 'diagonal' ? '1' : '0';
+        positionPillsForMode(mode);
+        if (mode === 'diagonal') {
+          oatBall.classList.add('hidden-state');
+          morphBtnText.textContent = translations[currentLang].hdr_morph;
+        } else {
+          oatBall.classList.remove('hidden-state');
+          morphBtnText.textContent = 'Diagonal';
+        }
+      }
+
+      morphBallBtn.addEventListener('click', function () {
+        if (isUiHidden) setHiddenState(false);
+        applyDockLayout(dockMode === 'morphed' ? 'diagonal' : 'morphed');
+      });
+
+      bounceLrBtn.addEventListener('click', function () { bounceMode = 'lr'; bounceLrBtn.classList.add('selected'); bounceFreeBtn.classList.remove('selected'); if (dockMode !== 'morphed') applyDockLayout('morphed'); });
+      bounceFreeBtn.addEventListener('click', function () { bounceMode = 'free'; bounceFreeBtn.classList.add('selected'); bounceLrBtn.classList.remove('selected'); if (dockMode !== 'morphed') applyDockLayout('morphed'); });
+      document.getElementById('quick-dock-hint').addEventListener('click', function () { if (isUiHidden) setHiddenState(false); applyDockLayout('morphed'); });
+
+      function renderBallTransform() { oatBall.style.transform = 'translate3d(' + ballX.toFixed(1) + 'px, ' + ballY.toFixed(1) + 'px, 0)'; }
+      function setGoalZonesVisible(show, armedEdge) {
+        Object.keys(goals).forEach(function (edge) {
+          goals[edge].classList.toggle('visible', Boolean(show));
+          goals[edge].classList.toggle('armed', armedEdge === edge);
+        });
+      }
+
+      oatBall.addEventListener('pointerdown', function (e) {
+        isDraggingBall = true; dragMoved = false; oatBall.classList.remove('goal-shoot'); oatBall.setPointerCapture(e.pointerId);
+        var rect = phoneFrame.getBoundingClientRect();
+        dragOffsetX = (e.clientX - rect.left) - ballX; dragOffsetY = (e.clientY - rect.top) - ballY;
+        setGoalZonesVisible(true, null);
+      });
+
+      oatBall.addEventListener('pointermove', function (e) {
+        if (!isDraggingBall) return;
+        dragMoved = true;
+        var rect = phoneFrame.getBoundingClientRect();
+        ballX = Math.max(4, Math.min(rect.width - ballSize - 4, (e.clientX - rect.left) - dragOffsetX));
+        ballY = Math.max(84, Math.min(rect.height - 140, (e.clientY - rect.top) - dragOffsetY));
+        renderBallTransform();
+        var cx = ballX + ballSize * 0.5, cy = ballY + ballSize * 0.5;
+        armedGoalEdge = cx < 68 ? 'left' : cx > rect.width - 68 ? 'right' : cy < 146 ? 'top' : cy > rect.height - 188 ? 'bottom' : null;
+        setGoalZonesVisible(true, armedGoalEdge);
+      });
+
+      function finishBallDrag(e) {
+        if (!isDraggingBall) return;
+        isDraggingBall = false;
+        try { oatBall.releasePointerCapture(e.pointerId); } catch (err) {}
+        if (!dragMoved) { setGoalZonesVisible(false, null); applyDockLayout(dockMode === 'morphed' ? 'diagonal' : 'morphed'); return; }
+        if (armedGoalEdge) {
+          var edge = armedGoalEdge; armedGoalEdge = null;
+          if (navigator.vibrate) try { navigator.vibrate(35); } catch (v) {}
+          oatBall.classList.add('goal-shoot'); setGoalZonesVisible(false, null); applyDockLayout(edge, false);
+          showToast('GOAL! Menu docked to ' + edge.toUpperCase());
+        } else {
+          setGoalZonesVisible(false, null);
+          if (dockMode !== 'morphed') applyDockLayout('morphed', true);
+        }
+      }
+      oatBall.addEventListener('pointerup', finishBallDrag);
+      oatBall.addEventListener('pointercancel', finishBallDrag);
+
+      // =========================================================================
+      // 4. ROUTES, SCRUBBER & 5-BUTTON BAR
+      // =========================================================================
+      function switchRoute(route) {
+        if (!viewPanels[route]) return;
+        activeRoute = route;
+        navPills.forEach(function (pill) { pill.classList.toggle('active', pill.getAttribute('data-route') === route); });
+        diagVideosSwitch.classList.toggle('active-purple', route === 'videos');
+        diagChooserSwitch.classList.toggle('active-purple', route === 'chooser');
+        Object.keys(viewPanels).forEach(function (key) { viewPanels[key].classList.toggle('hidden', key !== route); });
+        if (route !== 'home' && dockMode === 'diagonal') applyDockLayout('morphed');
+        resetInactivityTimer();
+      }
+
+      navPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var r = pill.getAttribute('data-route');
+          if (r === 'market') renderGoalMarket();
+          switchRoute(r);
+        });
+      });
+      document.querySelectorAll('[data-nav-home]').forEach(function (btn) { btn.addEventListener('click', function () { switchRoute('home'); }); });
+      brandLogoBtn.addEventListener('click', function () { switchRoute('home'); });
+      diagVideosSwitch.addEventListener('click', function () { switchRoute(activeRoute === 'videos' ? 'home' : 'videos'); });
+      diagChooserSwitch.addEventListener('click', function () { switchRoute(activeRoute === 'chooser' ? 'home' : 'chooser'); });
+
+      function formatClock(sec) {
+        var clamped = Math.max(0, Math.min(totalSec, Math.floor(sec)));
+        return '00:' + (clamped < 10 ? '0' + clamped : String(clamped));
+      }
+
+      function refreshScrubber() {
+        var pct = totalSec > 0 ? (currentSec / totalSec) * 100 : 0;
+        var activeHex = currentTierKey === 'normal' ? '#8B5CF6' : currentTierKey === 'vip' ? '#A855F7' : currentTierKey === 'vvip' ? '#C084FC' : '#7C3AED';
+        videoScrubber.style.background = 'linear-gradient(to right, ' + activeHex + ' 0%, ' + activeHex + ' ' + pct + '%, rgba(124,58,237,0.24) ' + pct + '%, rgba(124,58,237,0.24) 100%)';
+        timeNowEl.textContent = formatClock(currentSec);
+        timeEndEl.textContent = formatClock(totalSec);
+      }
+
+      function setPlaying(play) {
+        isPlaying = Boolean(play);
+        pauseGlyph.classList.toggle('hidden', !isPlaying);
+        playGlyph.classList.toggle('hidden', isPlaying);
+        stadiumBg.classList.toggle('paused', !isPlaying);
+      }
+      centerPlayBtn.addEventListener('click', function () { setPlaying(!isPlaying); });
+      videoScrubber.addEventListener('input', function (e) { currentSec = Number(e.target.value); refreshScrubber(); });
+
+      setInterval(function () {
+        if (isPlaying && (activeRoute === 'home' || activeRoute === 'goals-vault')) {
+          currentSec = currentSec >= totalSec ? 0 : currentSec + 1;
+          videoScrubber.value = String(currentSec);
+          refreshScrubber();
+        }
+      }, 1000);
+
+      function openModal(title, html) { modalTitle.textContent = title; modalBody.innerHTML = html; modalBackdrop.classList.remove('hidden'); }
+      function closeModal() { modalBackdrop.classList.add('hidden'); }
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', function (e) { if (e.target === modalBackdrop) closeModal(); });
+
+      function openSubscriptionTiersModal() {
+        var dict = translations[currentLang];
+        openModal(
+          dict.tiers_title,
+          '<div class="sub-tiers-stack">' +
+          '  <div class="tier-card-normal"><div style="display:flex;align-items:center;justify-content:space-between;"><div><span style="font-size:9px;font-weight:800;color:#C4B5FD;">TIER 01 • TACTICAL VIOLET</span><div style="font-size:13.5px;font-weight:900;">' + dict.tier_normal_name + '</div></div><div class="tier-price-badge-normal">$10/mo</div></div><ul class="tier-feat-list" style="color:var(--text-muted);"><li><span style="color:#8B5CF6;">●</span> Crisp 14px Tactical Card UI + Electric Violet Glow</li><li><span style="color:#8B5CF6;">●</span> Full HD Match Highlights &amp; Goal Clips</li></ul><button type="button" class="profile-btn select-sub-btn" data-tier-key="normal" data-tier="Normal ($10)">' + dict.select_tier + ' — $10</button></div>' +
+          '  <div class="tier-card-vip"><div class="tier-vip-ribbon">POPULAR</div><div style="display:flex;align-items:center;justify-content:space-between;padding-right:26px;"><div><span style="font-size:9px;font-weight:800;color:#E9D5FF;">TIER 02 • ROYAL ORCHID</span><div style="font-size:14px;font-weight:900;">' + dict.tier_vip_name + '</div></div><div class="tier-price-pill-vip">$40/mo</div></div><ul class="tier-feat-list"><li><span style="color:#E9D5FF;">✦</span> Silky 22px Royal Broadcast UI + Radiant Orchid Aura</li><li><span style="color:#E9D5FF;">✦</span> Full 90-Min Match Replays &amp; Early Merch Access</li></ul><button type="button" class="profile-btn primary select-sub-btn" data-tier-key="vip" data-tier="VIP ($40)">' + dict.select_tier + ' — $40</button></div>' +
+          '  <div class="tier-card-vvip"><div style="display:flex;align-items:center;justify-content:space-between;"><div><span style="font-size:9px;font-weight:900;color:#F3E8FF;">♛ TIER 03 • IMPERIAL CROWN</span><div style="font-size:14.5px;font-weight:900;color:#FFFFFF;">' + dict.tier_vvip_name + '</div></div><div class="tier-price-plaque-vvip">$100/mo</div></div><ul class="tier-feat-list" style="color:#F3E8FF;"><li><span style="color:#E9D5FF;">♛</span> Sculpted 26px Chrome-Lavender Crown UI</li><li><span style="color:#E9D5FF;">♛</span> Private Tactical Rooms &amp; Direct Scouting Pass</li></ul><button type="button" class="select-sub-btn" data-tier-key="vvip" data-tier="VVIP ($100)" style="background:#FFFFFF;color:#3B0764;font-weight:900;padding:9px;border-radius:12px;font-size:11px;">' + dict.select_tier + ' — $100</button></div>' +
+          '</div>'
+        );
+        Array.prototype.slice.call(modalBody.querySelectorAll('.select-sub-btn')).forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyTierUiShine(btn.getAttribute('data-tier-key'), btn.getAttribute('data-tier'));
+            closeModal();
+            showToast(btn.getAttribute('data-tier') + ' UI/UX activated!');
+          });
+        });
+      }
+
+      actBuy.addEventListener('click', openSubscriptionTiersModal);
+      document.getElementById('profile-tiers-btn').addEventListener('click', openSubscriptionTiersModal);
+      document.getElementById('open-tiers-from-profile').addEventListener('click', openSubscriptionTiersModal);
+
+      actViews.addEventListener('click', function () {
+        openModal(
+          'Matches Viewed (24.8K)',
+          '<div class="metric-box" style="margin-bottom:10px;"><div class="metric-num">24.8K</div><div class="metric-lbl">Verified Matches Viewed</div></div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button id="modal-open-market" type="button" class="profile-btn primary">Goal Market Prices</button><button id="modal-open-vault" type="button" class="profile-btn">Goals Bought Room</button></div>'
+        );
+        document.getElementById('modal-open-market').addEventListener('click', function () { closeModal(); renderGoalMarket(); switchRoute('market'); });
+        document.getElementById('modal-open-vault').addEventListener('click', function () { closeModal(); renderGoalsVaultRoom(); switchRoute('goals-vault'); });
+      });
+
+      function syncLikeUi() {
+        actLikes.setAttribute('aria-pressed', String(isLiked));
+        actLikes.classList.toggle('liked', isLiked);
+        likeHeartIcon.setAttribute('fill', isLiked ? 'currentColor' : 'none');
+        likeHeartIcon.style.color = isLiked ? 'var(--purple)' : '';
+        likesCounter.textContent = likesVal.toLocaleString();
+      }
+      syncLikeUi();
+      actLikes.addEventListener('click', function () { isLiked = !isLiked; likesVal += isLiked ? 1 : -1; syncLikeUi(); saveAppState(); });
+
+      function openCommentsDrawer() {
+        var html = '<div style="max-height:155px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">';
+        commentsList.forEach(function (c) { html += '<div style="background:var(--tile-bg);border:1px solid var(--tile-border);border-radius:13px;padding:8px 10px;font-size:11.5px;"><div style="font-weight:800;margin-bottom:2px;">' + c.user + '</div><div style="color:var(--text-muted);">' + c.msg + '</div></div>'; });
+        html += '</div><form id="new-comment-form" style="display:flex;gap:7px;"><input id="new-comment-input" type="text" placeholder="Comment on Dos Santos #10..." class="form-input" style="flex:1;"><button type="submit" class="profile-btn primary" style="padding:0 14px;">Post</button></form>';
+        openModal('Match Comments (' + commentsVal + ')', html);
+        document.getElementById('new-comment-form').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = document.getElementById('new-comment-input').value.trim();
+          if (!val) return;
+          commentsList.unshift({ user: 'You', msg: val }); commentsVal += 1; commentsCounter.textContent = String(commentsVal); saveAppState(); openCommentsDrawer();
+        });
+      }
+      actComments.addEventListener('click', openCommentsDrawer);
+
+      actShare.addEventListener('click', function () {
+        if (navigator.share) { navigator.share({ title: "OAT — Dos Santos' Project", url: window.location.href }).catch(function () {}); }
+        else { showToast('OAT app link ready to share!'); }
+      });
+
+      var rollViewport = document.getElementById('roll-viewport'), stacksCanvas = document.getElementById('stacks-canvas');
+      var chooserTrackStage = document.getElementById('chooser-track-stage'), chooserDeckLayer = document.getElementById('chooser-deck-layer');
+      var clipCatalog = [
+        { title: "88' Volley Winner vs. Kinondoni", dur: 45, badge: 'GOAL' },
+        { title: 'Nutmeg & Outside-Boot Assist', dur: 28, badge: 'SKILL' },
+        { title: 'Top-Corner Free Kick • Mabibo', dur: 32, badge: 'GOAL' },
+        { title: 'UDSM Derby Live Match Cam', dur: 52, badge: 'LIVE' }
+      ];
+      var stackCounter = 0, rollingClusters = [], chooserScrollPos = 0, chooserCardEls = [];
+
+      function spawnStackOfFour(initialProgress) {
+        stackCounter += 1;
+        var clusterEl = document.createElement('div'); clusterEl.className = 'stack-cluster';
+        for (var i = 0; i < 4; i++) {
+          (function (slotIdx) {
+            var item = clipCatalog[(stackCounter + slotIdx) % clipCatalog.length];
+            var card = document.createElement('button'); card.type = 'button'; card.className = 'stack-video-card';
+            card.style.left = (8 + slotIdx * 23) + 'px'; card.style.top = (slotIdx * 42) + 'px';
+            card.innerHTML = '<div class="stack-thumb-box"><span style="font-size:9px;font-weight:800;">00:' + item.dur + '</span></div><div style="min-width:0;flex:1;"><div style="font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + item.title + '</div></div>';
+            card.addEventListener('click', function () { totalSec = item.dur; currentSec = 0; scrubberCaptionEl.textContent = '00:' + item.dur + ' • ' + item.badge + ' • ' + item.title; refreshScrubber(); switchRoute('home'); });
+            clusterEl.appendChild(card);
+          })(i);
+        }
+        stacksCanvas.appendChild(clusterEl);
+        rollingClusters.push({ el: clusterEl, progress: typeof initialProgress === 'number' ? initialProgress : -0.46 });
+      }
+      spawnStackOfFour(0.05); spawnStackOfFour(-0.52);
+      document.getElementById('vstream-exit-btn').addEventListener('click', function () { switchRoute('home'); });
+      document.getElementById('chooser-home-btn').addEventListener('click', function () { switchRoute('home'); });
+
+      function renderChooserCards() {
+        chooserDeckLayer.innerHTML = ''; chooserCardEls = [];
+        clipCatalog.forEach(function (item) {
+          var card = document.createElement('div'); card.className = 'chooser-card';
+          card.innerHTML = '<div class="chooser-card-top"><div class="stack-thumb-box"><span style="font-size:9px;font-weight:800;">00:' + item.dur + '</span></div><div style="min-width:0;flex:1;"><div style="font-size:11.5px;font-weight:800;">' + item.title + '</div></div></div>';
+          chooserDeckLayer.appendChild(card); chooserCardEls.push(card);
+        });
+      }
+      renderChooserCards();
+
+      var lastFrameTime = performance.now();
+      function animationTick(now) {
+        var dt = Math.min(0.05, (now - lastFrameTime) / 1000); lastFrameTime = now;
+        var frameW = phoneFrame.clientWidth || 400, frameH = phoneFrame.clientHeight || 820;
+        if (dockMode === 'morphed' && !isDraggingBall && !isUiHidden) {
+          ballX += ballVx * dt;
+          if (ballX <= 12) { ballX = 12; ballVx = Math.abs(ballVx); }
+          else if (ballX >= frameW - ballSize - 12) { ballX = frameW - ballSize - 12; ballVx = -Math.abs(ballVx); }
+          if (bounceMode === 'free') {
+            ballY += ballVy * dt;
+            if (ballY <= 104) { ballY = 104; ballVy = Math.abs(ballVy); }
+            else if (ballY >= frameH - 195) { ballY = frameH - 195; ballVy = -Math.abs(ballVy); }
+          }
+          renderBallTransform();
+        }
+        if (activeRoute === 'videos') {
+          var vpH = rollViewport.clientHeight || 460, vpW = rollViewport.clientWidth || 370;
+          if (rollingClusters.length === 0 || rollingClusters[rollingClusters.length - 1].progress > 0.24) spawnStackOfFour(-0.46);
+          for (var i = rollingClusters.length - 1; i >= 0; i--) {
+            var item = rollingClusters[i]; item.progress += dt * 0.115;
+            item.el.style.transform = 'translate3d(' + (item.progress * vpW * 0.23).toFixed(1) + 'px, ' + (item.progress * (vpH + 115)).toFixed(1) + 'px, 0)';
+            if (item.progress >= 0.95) { item.el.remove(); rollingClusters.splice(i, 1); }
+          }
+        }
+        if (activeRoute === 'chooser' && chooserCardEls.length > 0) {
+          var stageW = chooserTrackStage.clientWidth || 368, stageH = chooserTrackStage.clientHeight || 460;
+          var totalSpan = chooserCardEls.length * 128;
+          for (var cIdx = 0; cIdx < chooserCardEls.length; cIdx++) {
+            var rawY = ((cIdx * 128 + chooserScrollPos) % totalSpan + totalSpan) % totalSpan - 90;
+            var norm = Math.max(0, Math.min(1, (rawY + 90) / (stageH + 140)));
+            chooserCardEls[cIdx].style.transform = 'translate3d(' + ((1 - norm) * Math.max(24, stageW - 278) + 6).toFixed(1) + 'px, ' + rawY.toFixed(1) + 'px, 0)';
+          }
+        }
+        requestAnimationFrame(animationTick);
+      }
+
+      applyTheme(currentTheme);
+      applyLanguage(currentLang);
+      applyTierUiShine(currentTierKey);
+      syncGoalsBoughtCounters();
+      renderGoalMarket();
+      applyDockLayout('diagonal');
+      refreshScrubber();
+      resetInactivityTimer();
+      requestAnimationFrame(animationTick);
+    })();
+  </script>
+</body>
+</html>
